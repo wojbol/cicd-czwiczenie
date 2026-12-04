@@ -1,11 +1,136 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Zapisy na kosza – Poznań</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Oswald:wght@700&family=Permanent+Marker&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="kontakt.css">
 </head>
 <body>
-    <h1>kontakt</h1>
+    <main class="boisko">
+        <a class="powrot" href="index.html">&larr; wracam na blok</a>
+
+        <header class="naglowek">
+            <h1>Zapisy na kosza</h1>
+            <p class="tag">gramy w Poznaniu · wbijaj na boisko</p>
+        </header>
+
+        <form id="zapisy" class="rozpiska" novalidate>
+            <fieldset class="krok">
+                <legend><span class="nr">1</span> Kiedy gramy?</legend>
+                <div class="pola">
+                    <label class="pole">
+                        <span>Data</span>
+                        <input type="date" id="data" name="data" required>
+                    </label>
+                    <label class="pole">
+                        <span>Godzina</span>
+                        <select id="godzina" name="godzina" required>
+                            <option value="">-- wybierz --</option>
+                            <option>08:00</option>
+                            <option>10:00</option>
+                            <option>12:00</option>
+                            <option>14:00</option>
+                            <option>16:00</option>
+                            <option>17:00</option>
+                            <option>18:00</option>
+                            <option>19:00</option>
+                            <option>20:00</option>
+                            <option>21:00</option>
+                        </select>
+                    </label>
+                </div>
+            </fieldset>
+
+            <fieldset class="krok">
+                <legend><span class="nr">2</span> Gdzie gramy?</legend>
+                <div class="miejsca">
+                    <label class="miejsce">
+                        <input type="radio" name="miejsce" value="Golęcin – boisko 3x3" required>
+                        <span class="karta">
+                            <strong>Golęcin – boisko 3x3</strong>
+                            <small>ul. Warmińska 1 · obok stadionu lekkoatletycznego</small>
+                        </span>
+                    </label>
+                    <label class="miejsce">
+                        <input type="radio" name="miejsce" value="Orlik Rataje">
+                        <span class="karta">
+                            <strong>Orlik Rataje</strong>
+                            <small>os. Piastowskie 106a · POSiR</small>
+                        </span>
+                    </label>
+                    <label class="miejsce">
+                        <input type="radio" name="miejsce" value="Cytadela – boisko wielofunkcyjne">
+                        <span class="karta">
+                            <strong>Cytadela – boisko wielofunkcyjne</strong>
+                            <small>al. Armii Poznań 15 · przy SP nr 13</small>
+                        </span>
+                    </label>
+                    <label class="miejsce">
+                        <input type="radio" name="miejsce" value="Wilda – streetball w parku">
+                        <span class="karta">
+                            <strong>Wilda – streetball w parku</strong>
+                            <small>Park im. Jana Pawła II</small>
+                        </span>
+                    </label>
+                    <label class="miejsce">
+                        <input type="radio" name="miejsce" value="Winiary – boisko osiedlowe">
+                        <span class="karta">
+                            <strong>Winiary – boisko osiedlowe</strong>
+                            <small>ul. Winiarska / ul. Sokoła</small>
+                        </span>
+                    </label>
+                </div>
+            </fieldset>
+
+            <fieldset class="krok">
+                <legend><span class="nr">3</span> Twój e-mail</legend>
+                <label class="pole">
+                    <span>Adres e-mail</span>
+                    <input type="email" id="email" name="email" placeholder="ziomek@example.com" required>
+                </label>
+            </fieldset>
+
+            <p class="blad" id="blad" role="alert" hidden>Uzupełnij datę, godzinę, boisko i poprawny e-mail.</p>
+
+            <button type="submit" class="rzut">Zapisuję się</button>
+        </form>
+
+        <section class="potwierdzenie" id="potwierdzenie" hidden aria-live="polite">
+            <h2>Jesteś na liście!</h2>
+            <p id="podsumowanie"></p>
+        </section>
+    </main>
+
+    <script>
+        (function () {
+            var form = document.getElementById('zapisy');
+            var data = document.getElementById('data');
+            var blad = document.getElementById('blad');
+
+            // nie da się zapisać na mecz, który już był
+            var dzis = new Date();
+            dzis.setMinutes(dzis.getMinutes() - dzis.getTimezoneOffset());
+            data.min = dzis.toISOString().slice(0, 10);
+
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+                if (!form.checkValidity()) {
+                    blad.hidden = false;
+                    return;
+                }
+                blad.hidden = true;
+                var miejsce = form.querySelector('input[name="miejsce"]:checked').value;
+                document.getElementById('podsumowanie').textContent =
+                    data.value + ', godz. ' + form.godzina.value + ' – ' + miejsce +
+                    '. Potwierdzenie poleci na ' + form.email.value + '.';
+                form.hidden = true;
+                document.getElementById('potwierdzenie').hidden = false;
+            });
+        })();
+    </script>
 </body>
 </html>
