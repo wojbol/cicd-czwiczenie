@@ -48,37 +48,38 @@
 
             <fieldset class="krok">
                 <legend><span class="nr">2</span> Gdzie gramy?</legend>
+                <p class="info-boiska"><a href="boiska.html">Zobacz zdjęcia i opisy boisk &rarr;</a></p>
                 <div class="miejsca">
                     <label class="miejsce">
-                        <input type="radio" name="miejsce" value="Golęcin – boisko 3x3" required>
+                        <input type="radio" name="miejsce" value="Golęcin – boisko 3x3" data-id="golecin" required>
                         <span class="karta">
                             <strong>Golęcin – boisko 3x3</strong>
                             <small>ul. Warmińska 1 · obok stadionu lekkoatletycznego</small>
                         </span>
                     </label>
                     <label class="miejsce">
-                        <input type="radio" name="miejsce" value="Orlik Rataje">
+                        <input type="radio" name="miejsce" value="Orlik Rataje" data-id="rataje">
                         <span class="karta">
                             <strong>Orlik Rataje</strong>
                             <small>os. Piastowskie 106a · POSiR</small>
                         </span>
                     </label>
                     <label class="miejsce">
-                        <input type="radio" name="miejsce" value="Cytadela – boisko wielofunkcyjne">
+                        <input type="radio" name="miejsce" value="Cytadela – boisko wielofunkcyjne" data-id="cytadela">
                         <span class="karta">
                             <strong>Cytadela – boisko wielofunkcyjne</strong>
                             <small>al. Armii Poznań 15 · przy SP nr 13</small>
                         </span>
                     </label>
                     <label class="miejsce">
-                        <input type="radio" name="miejsce" value="Wilda – streetball w parku">
+                        <input type="radio" name="miejsce" value="Wilda – streetball w parku" data-id="wilda">
                         <span class="karta">
                             <strong>Wilda – streetball w parku</strong>
                             <small>Park im. Jana Pawła II</small>
                         </span>
                     </label>
                     <label class="miejsce">
-                        <input type="radio" name="miejsce" value="Winiary – boisko osiedlowe">
+                        <input type="radio" name="miejsce" value="Winiary – boisko osiedlowe" data-id="winiary">
                         <span class="karta">
                             <strong>Winiary – boisko osiedlowe</strong>
                             <small>ul. Winiarska / ul. Sokoła</small>
@@ -116,6 +117,13 @@
             var dzis = new Date();
             dzis.setMinutes(dzis.getMinutes() - dzis.getTimezoneOffset());
             data.min = dzis.toISOString().slice(0, 10);
+
+            // boisko wybrane na stronie boiska.html (kontakt.html#wilda itp.)
+            var wybrane = location.hash.slice(1);
+            if (wybrane) {
+                var radio = form.querySelector('input[name="miejsce"][data-id="' + wybrane.replace(/[^a-z]/g, '') + '"]');
+                if (radio) radio.checked = true;
+            }
 
             form.addEventListener('submit', function (e) {
                 e.preventDefault();

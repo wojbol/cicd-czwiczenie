@@ -376,3 +376,70 @@ select:focus-visible {
 @media (prefers-reduced-motion: reduce) {
     .karta, .rzut { transition: none; }
 }
+
+/* Link do strony z boiskami */
+.info-boiska { margin: 0 0 14px; }
+.info-boiska a,
+.zapis {
+    display: inline-block;
+    font-family: "Permanent Marker", "Comic Sans MS", cursive;
+    font-size: 1.05rem;
+    color: var(--czerwien);
+    text-decoration: underline wavy var(--tusz);
+    text-underline-offset: 4px;
+}
+.info-boiska a:hover, .info-boiska a:focus { color: var(--tusz); }
+
+/* Strona boiska.html: plakaty z fotką */
+.plakaty { display: grid; gap: 44px; }
+.plakat:nth-of-type(4) { transform: rotate(.8deg); }
+.plakat:nth-of-type(5) { transform: rotate(-.5deg); background-color: var(--papier-zolty); }
+
+.fotka {
+    margin: 0 0 18px;
+    padding: 10px 10px 8px;
+    background: #fff;
+    box-shadow: 4px 5px 0 rgba(0,0,0,.45);
+    transform: rotate(-1.5deg);
+}
+.plakat:nth-of-type(even) .fotka { transform: rotate(1.2deg); }
+.fotka img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    background: var(--tusz);
+    /* wyblakła odbitka ksero */
+    filter: contrast(1.15) saturate(.75) sepia(.15);
+}
+.fotka figcaption {
+    margin-top: 6px;
+    font-size: .72rem;
+    color: #555;
+}
+.fotka figcaption a { color: inherit; }
+
+.plakat h2 {
+    margin: 0;
+    font-family: "Sedgwick Ave Display", "Permanent Marker", Impact, sans-serif;
+    font-weight: 400;
+    font-size: clamp(1.9rem, 7vw, 2.6rem);
+    line-height: 1;
+    color: var(--czerwien);
+    text-shadow: 2px 2px 0 var(--tusz);
+}
+.plakat .adres {
+    display: inline-block;
+    margin: 8px 0 12px;
+    padding: 2px 10px;
+    font-family: "Oswald", Impact, sans-serif;
+    font-size: .85rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: #fff;
+    background: var(--tusz);
+}
+.plakat .opis { margin: 0 0 14px; }
+.zapis { font-size: 1.25rem; }
+.zapis:hover, .zapis:focus { color: var(--tusz); }
